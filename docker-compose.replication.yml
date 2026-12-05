@@ -1,0 +1,41 @@
+# Lab de réplication (séance 5) : MySQL source + réplica, réplication GTID.
+# À combiner avec le fichier principal :
+#   docker compose -f docker-compose.yml -f docker-compose.replication.yml up -d
+services:
+  mysql:
+    command:
+      - --server-id=1
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+
+  mysql-replica:
+    image: mysql:8.4
+    command:
+      - --server-id=2
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --relay-log=relay-bin
+      - --skip-replica-start=ON
+    ports:
+      - "${FORWARD_DB_REPLICA_PORT:-3308}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    volumes:
+      - mysql-replica-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    environment:
+      DB_READ_HOST: mysql-replica
+    depends_on:
+      mysql-replica:
+        condition: service_healthy
+
+volumes:
+  mysql-replica-data:
