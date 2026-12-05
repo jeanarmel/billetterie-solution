@@ -13,12 +13,13 @@ class EventController extends Controller
 {
     /**
      * Catalogue des événements publiés et à venir.
+     *
+     * Filtres combinables (`filter[city]`, `filter[category]`, plage de dates, budget, disponibilité),
+     * recherche plein texte `q` et tri `sort` (préfixe `-` pour l'ordre décroissant).
      */
     public function index(ListEventsRequest $request, ListPublishedEvents $action): AnonymousResourceCollection
     {
-        return EventResource::collection($action->handle(
-            perPage: $request->integer('per_page', 15),
-        ));
+        return EventResource::collection($action->handle($request->filters()));
     }
 
     /**

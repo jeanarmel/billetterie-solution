@@ -23,6 +23,8 @@ Vérifications :
 - http://localhost:8000/up répond 200 ;
 - `docker compose exec app composer check` passe (Pint, Larastan, Pest).
 
+Documentation de l'API (OpenAPI, générée par Scramble) : http://localhost:8000/docs/api — spécification brute : `/docs/api.json`.
+
 Jeu de données complet pour les mesures : `docker compose exec -e SEED_SCALE=full app php artisan migrate:fresh --seed`.
 
 Sous Linux, renseignez `USER_ID` et `GROUP_ID` dans `.env` (`id -u`, `id -g`) avant le premier `up`, pour que les fichiers créés dans le conteneur vous appartiennent.

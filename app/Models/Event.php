@@ -82,4 +82,59 @@ class Event extends Model
     {
         $query->where('starts_at', '>', now());
     }
+
+    /**
+     * @param  Builder<Event>  $query
+     */
+    #[Scope]
+    protected function inCity(Builder $query, string $city): void
+    {
+        $query->whereHas('venue', fn (Builder $venue) => $venue->where('city', $city));
+    }
+
+    /**
+     * @param  Builder<Event>  $query
+     */
+    #[Scope]
+    protected function startsAfter(Builder $query, \DateTimeInterface $date): void
+    {
+        $query->where('starts_at', '>=', $date);
+    }
+
+    /**
+     * @param  Builder<Event>  $query
+     */
+    #[Scope]
+    protected function startsBefore(Builder $query, \DateTimeInterface $date): void
+    {
+        $query->where('starts_at', '<=', $date);
+    }
+
+    /**
+     * Au moins UNE catégorie qui respecte tous les critères à la fois.
+     *
+     * @param  Builder<Event>  $query
+     */
+    #[Scope]
+    protected function withCategoryMatching(Builder $query, ?int $priceMax, bool $available): void
+    {
+        $query->whereHas('ticketCategories', function (Builder $category) use ($priceMax, $available) {
+            $category
+                ->when($priceMax !== null, fn (Builder $q) => $q->where('price', '<=', $priceMax))
+                ->when($available, fn (Builder $q) => $q->whereRaw(
+                    'quota > (select count(*) from tickets where tickets.ticket_category_id = ticket_categories.id)'
+                ));
+        });
+    }
+
+    /**
+     * Recherche plein texte (index FULLTEXT sur title, description).
+     *
+     * @param  Builder<Event>  $query
+     */
+    #[Scope]
+    protected function search(Builder $query, string $terms): void
+    {
+        $query->whereFullText(['title', 'description'], $terms);
+    }
 }
