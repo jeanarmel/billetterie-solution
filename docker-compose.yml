@@ -21,8 +21,8 @@ services:
       redis:
         condition: service_healthy
 
-  # Worker des files de tâches : même image que app, autre commande.
-  # Après toute modification d'un job : docker compose restart queue
+  # Workers des files de tâches, supervisés par Horizon (tableau de bord : /horizon).
+  # Après toute modification d'un job : docker compose exec queue php artisan horizon:terminate
   queue:
     build:
       context: .
@@ -30,7 +30,7 @@ services:
       args:
         USER_ID: ${USER_ID:-1000}
         GROUP_ID: ${GROUP_ID:-1000}
-    command: ["php", "/var/www/html/artisan", "queue:work", "--tries=3", "--queue=tickets,default"]
+    command: ["php", "/var/www/html/artisan", "horizon"]
     volumes:
       - .:/var/www/html
     environment:
@@ -39,7 +39,7 @@ services:
     stop_signal: SIGTERM
     healthcheck:
       # le contrôle par défaut de l'image interroge Nginx, absent de ce conteneur
-      test: ["CMD", "healthcheck-queue"]
+      test: ["CMD", "healthcheck-horizon"]
       start_period: 10s
     depends_on:
       mysql:

@@ -47,7 +47,11 @@ return [
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
+            // Lectures sur le réplica si DB_READ_HOST est défini (lab de réplication), sinon sur la source
+            'read' => ['host' => [env('DB_READ_HOST', env('DB_HOST', '127.0.0.1'))]],
+            'write' => ['host' => [env('DB_HOST', '127.0.0.1')]],
+            // Après une écriture, la suite de la même requête lit sur la source
+            'sticky' => true,
             'port' => env('DB_PORT', '3306'),
             'database' => env('DB_DATABASE', 'laravel'),
             'username' => env('DB_USERNAME', 'root'),

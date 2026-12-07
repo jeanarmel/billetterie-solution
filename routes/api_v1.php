@@ -23,6 +23,8 @@ Route::middleware(['auth:sanctum', 'abilities:events:write'])->group(function ()
     Route::post('events', [OrganizerEventController::class, 'store'])->name('events.store');
     Route::patch('events/{event}', [OrganizerEventController::class, 'update'])->whereNumber('event')->name('events.update');
     Route::post('events/{event}/publish', [OrganizerEventController::class, 'publish'])->whereNumber('event')->name('events.publish');
+    Route::post('events/{event}/cancel', [OrganizerEventController::class, 'cancel'])->whereNumber('event')->name('events.cancel');
+    Route::get('events/{event}/cancellation', [OrganizerEventController::class, 'cancellation'])->whereNumber('event')->name('events.cancellation');
 });
 
 // Achats (clients)

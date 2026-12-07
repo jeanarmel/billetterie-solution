@@ -3,6 +3,7 @@
 use App\Models\User;
 use Illuminate\Testing\TestResponse;
 use Laravel\Sanctum\PersonalAccessToken;
+use Laravel\Sanctum\Sanctum;
 
 use function Pest\Laravel\deleteJson;
 use function Pest\Laravel\postJson;
@@ -55,4 +56,13 @@ it('limite la connexion à 5 tentatives par minute', function () {
     }
 
     login($user->email)->assertTooManyRequests()->assertHeader('Retry-After');
+});
+
+it('authentifie avec le modèle de jeton qui lit sur la source', function () {
+    $user = User::factory()->create();
+    $plain = $user->createToken('test')->plainTextToken;
+
+    expect(Sanctum::$personalAccessTokenModel)->toBe(App\Models\PersonalAccessToken::class)
+        ->and(App\Models\PersonalAccessToken::findToken($plain)?->tokenable->is($user))->toBeTrue()
+        ->and(App\Models\PersonalAccessToken::findToken($plain.'x'))->toBeNull();
 });

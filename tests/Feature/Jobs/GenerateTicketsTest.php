@@ -6,6 +6,7 @@ use App\Models\Event;
 use App\Models\Order;
 use App\Models\Ticket;
 use App\Models\TicketCategory;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
@@ -32,4 +33,25 @@ it('déclare ses essais et ses délais', function () {
     $job = new GenerateTickets(Order::factory()->create());
 
     expect($job->tries)->toBe(3)->and($job->backoff())->toBe([10, 60, 300]);
+});
+
+it('échoue sans envoyer d\'e-mail si la commande n\'a pas encore de billets', function () {
+    Mail::fake();
+    $order = Order::factory()->paid()->create();   // aucun billet : cas d'un réplica en retard
+
+    expect(fn () => (new GenerateTickets($order))->handle())->toThrow(RuntimeException::class);
+    Mail::assertNothingSent();
+});
+
+it('rend la connexion aux lectures normales après son passage', function () {
+    Storage::fake('tickets');
+    Mail::fake();
+    $event = Event::factory()->published()->upcoming()->create();
+    $order = Order::factory()->paid()->for($event)->create();
+    Ticket::factory()->for($order)->for(TicketCategory::factory()->for($event))->create();
+
+    (new GenerateTickets($order))->handle();
+
+    $readOnWrite = (fn () => $this->readOnWriteConnection)->call(DB::connection());
+    expect($readOnWrite)->toBeFalse();
 });

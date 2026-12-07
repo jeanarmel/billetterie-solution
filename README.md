@@ -27,7 +27,7 @@ Comptes de démonstration et jetons : `POST /api/v1/auth/tokens` avec `email`, `
 
 Documentation de l'API (OpenAPI, générée par Scramble) : http://localhost:8000/docs/api — spécification brute : `/docs/api.json`.
 
-Cache et files de tâches passent par Redis. Le service `queue` exécute les jobs (billets PDF, e-mails visibles sur http://localhost:8025) ; après une modification d'un job, `docker compose restart queue`. Après un seed, videz le cache : `docker compose exec app php artisan cache:clear`.
+Cache et files de tâches passent par Redis. Le service `queue` exécute les jobs sous **Horizon** (tableau de bord : http://localhost:8000/horizon ; billets PDF et e-mails visibles sur http://localhost:8025) ; après une modification d'un job, `docker compose exec queue php artisan horizon:terminate` (le service redémarre seul). Après un seed, videz le cache : `docker compose exec app php artisan cache:clear`.
 
 Jeu de données complet pour les mesures : `docker compose exec -e SEED_SCALE=full app php artisan migrate:fresh --seed`.
 
@@ -148,3 +148,14 @@ Chaque endpoint suit le même découpage (voir l'énoncé de la séance 1) :
 | Form Request | Validation de l'entrée (422 si invalide) | `app/Http/Requests/Api/V1/` |
 | Action | Logique métier, indépendante de HTTP | `app/Actions/` |
 | API Resource | Format de la réponse JSON : le contrat | `app/Http/Resources/V1/` |
+
+## Lab de réplication (séance 5)
+
+```bash
+export COMPOSE_FILE=docker-compose.yml:docker-compose.replication.yml
+docker compose down -v && docker compose up -d
+sh docker/mysql/replication/start-replica.sh
+docker compose exec app php artisan migrate:fresh --seed
+```
+
+Compte rendu et parades : `docs/lab-replication.md`. Pour revenir à l'environnement normal : `unset COMPOSE_FILE && docker compose up -d --remove-orphans`.

@@ -22,7 +22,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $starts_at
  * @property Carbon|null $ends_at
  */
-#[Fillable(['organizer_id', 'venue_id', 'title', 'description', 'category', 'status', 'starts_at', 'ends_at'])]
+#[Fillable(['organizer_id', 'venue_id', 'title', 'description', 'category', 'status', 'cancellation_batch_id', 'starts_at', 'ends_at'])]
 class Event extends Model
 {
     /** @use HasFactory<EventFactory> */
@@ -63,6 +63,9 @@ class Event extends Model
         return $this->hasMany(TicketCategory::class);
     }
 
+    /**
+     * @return HasMany<Order, $this>
+     */
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);

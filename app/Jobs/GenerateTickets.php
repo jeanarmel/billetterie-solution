@@ -10,9 +10,11 @@ use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -43,7 +45,13 @@ class GenerateTickets implements ShouldQueue
 
     public function handle(): void
     {
-        $this->order->loadMissing(['user', 'event.venue', 'tickets.ticketCategory']);
+        $this->order = $this->loadFromSource();
+
+        // Garde-fou : une commande payée a toujours des billets. Mieux vaut échouer (et réessayer)
+        // qu'envoyer un e-mail « Vos 0 billet(s) ».
+        if ($this->order->tickets->isEmpty()) {
+            throw new RuntimeException("Commande {$this->order->id} sans billet : données pas encore répliquées ?");
+        }
 
         foreach ($this->order->tickets as $ticket) {
             $path = self::pathFor($ticket);
@@ -64,6 +72,25 @@ class GenerateTickets implements ShouldQueue
             'order_id' => $this->order->id,
             'error' => $exception?->getMessage(),
         ]);
+    }
+
+    /**
+     * Le job démarre quelques millisecondes après l'achat : sur un réplica en retard, les billets
+     * n'existent pas encore. On lit donc commande ET relations sur la source (lab de réplication, S5).
+     */
+    private function loadFromSource(): Order
+    {
+        $connection = DB::connection($this->order->getConnectionName());
+        $connection->useWriteConnectionWhenReading();
+
+        try {
+            return Order::query()
+                ->with(['user', 'event.venue', 'tickets.ticketCategory'])
+                ->findOrFail($this->order->id);
+        } finally {
+            // Le worker traite d'autres jobs ensuite : il doit revenir aux lectures sur le réplica
+            $connection->useWriteConnectionWhenReading(false);
+        }
     }
 
     public static function pathFor(Ticket $ticket): string

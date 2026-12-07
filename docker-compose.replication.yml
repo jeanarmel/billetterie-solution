@@ -37,5 +37,13 @@ services:
       mysql-replica:
         condition: service_healthy
 
+  # Les workers lisent aussi sur le réplica : c'est là que le retard se voit le plus
+  queue:
+    environment:
+      DB_READ_HOST: mysql-replica
+    depends_on:
+      mysql-replica:
+        condition: service_healthy
+
 volumes:
   mysql-replica-data:

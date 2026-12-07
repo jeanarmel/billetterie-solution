@@ -49,3 +49,17 @@ docker compose exec mysql mysql -ubilletterie -psecret billetterie \
 ## 3. Idempotence
 
 Couverte par les tests `PurchaseTicketsTest` : même clé et même corps → même commande (en-tête `Idempotent-Replayed: true`), aucun billet ni job supplémentaire ; même clé et corps différent → 422 ; sans clé → 400 ; deux clients peuvent utiliser la même clé. Une course entre deux requêtes portant la même clé est arbitrée par l'index unique `(user_id, idempotency_key)`.
+
+## 4. Supervision avec Horizon (séance 5, BIL-501)
+
+Le service `queue` exécute `php artisan horizon` : un superviseur, files `tickets` puis `default`, 3 essais, `timeout` de 130 s, supérieur aux 120 s du job. Le tableau de bord `/horizon` est ouvert en local ; ailleurs, seule la gate `viewHorizon` (administrateurs) y donne accès.
+
+**Échec puis relance depuis le tableau de bord** (7 décembre 2026) :
+
+1. `GenerateTickets` est lancé sur une commande payée sans billet. Le garde-fou lève une exception : FAIL à 10:28:03, 10:28:15 (+10 s) et 10:29:15 (+60 s).
+2. Le job apparaît dans « Failed Jobs » (`/horizon/api/jobs/failed`) avec l'exception `RuntimeException: Commande 2427 sans billet…`.
+3. On corrige les données (un billet ajouté), puis on clique « Retry », c'est-à-dire `POST /horizon/api/jobs/retry/{id}` (200). Le job repasse en DONE en 267 ms et l'e-mail part avec son billet.
+
+## 5. Annulation et remboursements par lot (BIL-502)
+
+Annulation réelle d'un événement de 48 commandes payées (jeu `full`) : **202 en 156 ms** avec l'identifiant du lot. Moins de 2 s plus tard, `GET …/cancellation` renvoie `48/48 traités, 0 en échec, 100 %, terminé`. Les commandes passent en `refunded` ; chaque client reçoit un e-mail. `RefundOrder` verrouille la commande et ne fait rien si elle n'est plus `paid` : le relancer ne rembourse pas deux fois.

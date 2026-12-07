@@ -1,5 +1,18 @@
 # Changelog
 
+## v1 et v2 — séance 5
+
+### Ajouté
+
+- `POST /api/v1/events/{event}/cancel` : annule un événement et rembourse les commandes payées par lot (réponse **202**).
+- `GET /api/v1/events/{event}/cancellation` : avancement des remboursements (total, traités, échecs, pourcentage).
+
+## v1 et v2 — séance 4
+
+### Ajouté
+
+- `POST /api/v1/orders` : achat de billets, en-tête `Idempotency-Key` obligatoire ; 409 si places insuffisantes.
+
 ## v2 — séance 3
 
 ### Ajouté
