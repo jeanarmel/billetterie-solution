@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\EventController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\OrganizerEventController;
 use App\Http\Controllers\Api\V1\TokenController;
+use App\Http\Controllers\Api\V1\Lab\PerfLabController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -29,3 +30,10 @@ Route::middleware(['auth:sanctum', 'abilities:events:write'])->group(function ()
 
 // Achats (clients)
 Route::post('orders', [OrderController::class, 'store'])->middleware('auth:sanctum')->name('orders.store');
+
+// Laboratoire de performance (séance 6)
+Route::prefix('lab')->name('lab.')->group(function () {
+    Route::get('organizers/{user}/dashboard', [PerfLabController::class, 'dashboard'])->name('dashboard');
+    Route::get('reports/daily-sales', [PerfLabController::class, 'dailySales'])->name('daily-sales');
+    Route::get('tickets/search', [PerfLabController::class, 'searchTickets'])->name('tickets.search');
+});

@@ -7,7 +7,11 @@ use App\OpenApi\ProblemResponses;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Connection;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Sanctum\Sanctum;
@@ -16,12 +20,24 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Telescope : outil de diagnostic, jamais chargé hors environnement local (paquet --dev)
+        if ($this->app->environment('local') && class_exists(\Laravel\Telescope\TelescopeServiceProvider::class)) {
+            $this->app->register(\Laravel\Telescope\TelescopeServiceProvider::class);
+            $this->app->register(TelescopeServiceProvider::class);
+        }
     }
 
     public function boot(): void
     {
         Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
+
+        // Tout chargement paresseux (source de N+1) est une erreur hors production
+        Model::preventLazyLoading(! $this->app->isProduction());
+
+        DB::whenQueryingForLongerThan(500, fn (Connection $connection) => Log::warning('Requêtes SQL > 500 ms', [
+            'url' => request()->fullUrl(),
+            'total_ms' => $connection->totalQueryDuration(),
+        ]));
 
         // API_RATE_LIMIT requêtes/min (60 par défaut) par utilisateur authentifié, sinon par IP
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(config()->integer('api.rate_limit'))
