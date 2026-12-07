@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\EventController;
+use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\OrganizerEventController;
 use App\Http\Controllers\Api\V1\TokenController;
 use Illuminate\Support\Facades\Route;
@@ -23,3 +24,6 @@ Route::middleware(['auth:sanctum', 'abilities:events:write'])->group(function ()
     Route::patch('events/{event}', [OrganizerEventController::class, 'update'])->whereNumber('event')->name('events.update');
     Route::post('events/{event}/publish', [OrganizerEventController::class, 'publish'])->whereNumber('event')->name('events.publish');
 });
+
+// Achats (clients)
+Route::post('orders', [OrderController::class, 'store'])->middleware('auth:sanctum')->name('orders.store');

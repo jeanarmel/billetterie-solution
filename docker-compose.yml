@@ -21,6 +21,32 @@ services:
       redis:
         condition: service_healthy
 
+  # Worker des files de tâches : même image que app, autre commande.
+  # Après toute modification d'un job : docker compose restart queue
+  queue:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      args:
+        USER_ID: ${USER_ID:-1000}
+        GROUP_ID: ${GROUP_ID:-1000}
+    command: ["php", "/var/www/html/artisan", "queue:work", "--tries=3", "--queue=tickets,default"]
+    volumes:
+      - .:/var/www/html
+    environment:
+      SHOW_WELCOME_MESSAGE: "false"
+    restart: unless-stopped
+    stop_signal: SIGTERM
+    healthcheck:
+      # le contrôle par défaut de l'image interroge Nginx, absent de ce conteneur
+      test: ["CMD", "healthcheck-queue"]
+      start_period: 10s
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   mysql:
     image: mysql:8.4
     ports:

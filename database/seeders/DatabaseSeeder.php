@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\CatalogCache;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -12,5 +13,8 @@ class DatabaseSeeder extends Seeder
             DemoAccountsSeeder::class,
             BulkDataSeeder::class,
         ]);
+
+        // Les insertions en masse ne déclenchent pas les événements de modèle
+        CatalogCache::flush();
     }
 }

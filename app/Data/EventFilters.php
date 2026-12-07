@@ -22,7 +22,20 @@ final readonly class EventFilters
         public ?string $search = null,
         public string $sort = 'starts_at',
         public int $perPage = 15,
+        public int $page = 1,
     ) {}
+
+    /**
+     * Clé de cache stable : mêmes critères = même clé, quel que soit l'ordre des paramètres de l'URL.
+     */
+    public function cacheKey(): string
+    {
+        return md5(json_encode([
+            $this->city, $this->category?->value, $this->startsAfter?->toIso8601String(),
+            $this->startsBefore?->toIso8601String(), $this->priceMax, $this->available,
+            $this->search, $this->sort, $this->perPage, $this->page,
+        ], JSON_THROW_ON_ERROR));
+    }
 
     public function sortField(): string
     {

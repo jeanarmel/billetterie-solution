@@ -4,7 +4,7 @@ namespace App\Actions;
 
 use App\Data\EventFilters;
 use App\Models\Event;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * Catalogue public : événements publiés et à venir, filtrés et triés.
@@ -37,7 +37,6 @@ class ListPublishedEvents
             ->withMin('ticketCategories', 'price')
             ->orderBy($sortColumn, $filters->sortDirection())
             ->orderBy('id')
-            ->paginate($filters->perPage)
-            ->withQueryString();
+            ->paginate($filters->perPage, page: $filters->page);
     }
 }

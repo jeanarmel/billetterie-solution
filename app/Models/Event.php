@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\EventCategory;
 use App\Enums\EventStatus;
+use App\Support\CatalogCache;
 use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -26,6 +27,13 @@ class Event extends Model
 {
     /** @use HasFactory<EventFactory> */
     use HasFactory;
+
+    /** Toute modification visible au catalogue invalide son cache. */
+    protected static function booted(): void
+    {
+        static::saved(fn () => CatalogCache::flush());
+        static::deleted(fn () => CatalogCache::flush());
+    }
 
     /**
      * @return array<string, string>

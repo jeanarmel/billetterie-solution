@@ -11,7 +11,7 @@ Prérequis : Docker Desktop (ou Docker Engine + Compose v2) et Git. Rien d'autre
 ```bash
 git clone <url-du-depot> billetterie && cd billetterie
 cp .env.example .env
-docker compose up -d                                   # app, mysql, redis, mailpit
+docker compose up -d                                   # app, queue, mysql, redis, mailpit
 docker compose exec app composer install
 docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate --seed     # jeu « small », moins d'une seconde
@@ -19,13 +19,15 @@ docker compose exec app php artisan migrate --seed     # jeu « small », moins 
 
 Vérifications :
 
-- `docker compose ps` : les 4 services sont `healthy` ;
+- `docker compose ps` : les 5 services sont démarrés (`app`, `mysql` et `redis` en `healthy`) ;
 - http://localhost:8000/up répond 200 ;
 - `docker compose exec app composer check` passe (Pint, Larastan, Pest).
 
 Comptes de démonstration et jetons : `POST /api/v1/auth/tokens` avec `email`, `password` et `device_name` (voir les comptes plus bas).
 
 Documentation de l'API (OpenAPI, générée par Scramble) : http://localhost:8000/docs/api — spécification brute : `/docs/api.json`.
+
+Cache et files de tâches passent par Redis. Le service `queue` exécute les jobs (billets PDF, e-mails visibles sur http://localhost:8025) ; après une modification d'un job, `docker compose restart queue`. Après un seed, videz le cache : `docker compose exec app php artisan cache:clear`.
 
 Jeu de données complet pour les mesures : `docker compose exec -e SEED_SCALE=full app php artisan migrate:fresh --seed`.
 

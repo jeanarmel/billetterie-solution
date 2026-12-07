@@ -28,6 +28,7 @@ class ListEventsRequest extends FormRequest
             'q' => ['sometimes', 'string', 'min:3', 'max:100'],
             'sort' => ['sometimes', Rule::in($sorts)],
             'per_page' => ['sometimes', 'integer', 'between:1,100'],
+            'page' => ['sometimes', 'integer', 'min:1'],
         ];
     }
 
@@ -45,6 +46,7 @@ class ListEventsRequest extends FormRequest
             search: $this->filled('q') ? $this->string('q')->value() : null,
             sort: $this->string('sort', 'starts_at')->value(),
             perPage: $this->integer('per_page', 15),
+            page: $this->integer('page', 1),
         );
     }
 }

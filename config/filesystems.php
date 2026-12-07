@@ -30,6 +30,14 @@ return [
 
     'disks' => [
 
+        // Billets PDF générés par le job GenerateTickets
+        'tickets' => [
+            'driver' => 'local',
+            'root' => storage_path('app/tickets'),
+            'throw' => true,
+            'report' => false,
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
