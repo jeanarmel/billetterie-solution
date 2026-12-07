@@ -31,8 +31,14 @@ class AppServiceProvider extends ServiceProvider
     {
         Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
 
-        // Tout chargement paresseux (source de N+1) est une erreur hors production
+        // Tout chargement paresseux (source de N+1) est signalé hors production :
+        // exception en test (la CI échoue), simple avertissement en local (l'endpoint reste mesurable)
         Model::preventLazyLoading(! $this->app->isProduction());
+        if (! $this->app->runningUnitTests()) {
+            Model::handleLazyLoadingViolationUsing(fn (Model $model, string $relation) => Log::warning(
+                'Chargement paresseux (N+1 probable)', ['model' => $model::class, 'relation' => $relation]
+            ));
+        }
 
         DB::whenQueryingForLongerThan(500, fn (Connection $connection) => Log::warning('Requêtes SQL > 500 ms', [
             'url' => request()->fullUrl(),

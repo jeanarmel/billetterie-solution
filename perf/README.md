@@ -46,9 +46,16 @@ Même scénario, mêmes conditions, cache vidé avant l'échauffement. Résultat
 
 **Incident pendant la mesure.** Premier essai : 95 % d'erreurs 500 (`__PHP_Incomplete_Class`). Laravel 13 refuse par défaut de désérialiser des objets venant du cache (`cache.serializable_classes = false`) ; le paginateur Eloquent mis en cache revenait illisible. Les tests ne l'avaient pas vu car le store `array` ne sérialisait pas. Corrections : on met en cache la représentation JSON (tableaux), et les tests utilisent un store `array` qui sérialise (`CACHE_ARRAY_SERIALIZE=true`), donc détectent ce type d'erreur.
 
+## Séance 6 — index du catalogue
+
+Index `(status, category, starts_at)` sur `events`. Même script, cache vidé, Telescope désactivé, 3 passages : p95 764 / 793 / 804 ms (**médiane 793 ms**), 18,1 req/s. Fichier : `perf/seance-6-index.json`.
+
+**Aucun gain** : ce scénario filtre par ville (MySQL passe par `venue_id`, 1,4 ms) et sert l'essentiel depuis le cache. La dégradation par rapport à la séance 4 vient du coût fixe par requête (`/up` : 121 → 135 ms, paquets Horizon et Telescope ajoutés). Détail : `docs/perf/journal.md`.
+
 ## Historique
 
 | Séance | Changement | p95 | Débit |
 | --- | --- | --- | --- |
 | 3 | Référence | 1,06 s | 17,2 req/s |
 | 4 | Cache Redis du catalogue | 692 ms | 19,1 req/s |
+| 6 | Index catalogue (scénario non concerné) ; coût fixe accru | 793 ms | 18,1 req/s |

@@ -48,16 +48,25 @@ class Event extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function organizer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'organizer_id');
     }
 
+    /**
+     * @return BelongsTo<Venue, $this>
+     */
     public function venue(): BelongsTo
     {
         return $this->belongsTo(Venue::class);
     }
 
+    /**
+     * @return HasMany<TicketCategory, $this>
+     */
     public function ticketCategories(): HasMany
     {
         return $this->hasMany(TicketCategory::class);
@@ -71,6 +80,9 @@ class Event extends Model
         return $this->hasMany(Order::class);
     }
 
+    /**
+     * @return HasManyThrough<Ticket, TicketCategory, $this>
+     */
     public function tickets(): HasManyThrough
     {
         return $this->hasManyThrough(Ticket::class, TicketCategory::class);

@@ -2,63 +2,85 @@
 
 namespace App\Http\Controllers\Api\V1\Lab;
 
+use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
-use App\Models\Event;
+use App\Http\Requests\Lab\DailySalesRequest;
+use App\Http\Requests\Lab\SearchTicketsRequest;
+use App\Http\Resources\V1\Lab\DashboardEventResource;
+use App\Http\Resources\V1\Lab\TicketSearchResource;
 use App\Models\Order;
 use App\Models\Ticket;
 use App\Models\User;
-use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class PerfLabController extends Controller
 {
-    /** Tableau de bord d'un organisateur : ses événements, billets vendus, recette. */
-    public function dashboard(User $user)
+    /**
+     * Tableau de bord d'un organisateur : ses événements, billets vendus, recette.
+     *
+     * Nombre de requêtes constant (4), quel que soit le nombre d'événements :
+     * relations chargées d'avance, comptes et sommes calculés par MySQL.
+     */
+    public function dashboard(User $user): AnonymousResourceCollection
     {
-        $events = $user->organizedEvents()->orderByDesc('starts_at')->get();
-
-        return $events->map(fn (Event $event) => [
-            'id' => $event->id,
-            'title' => $event->title,
-            'venue' => $event->venue->name,
-            'tickets_sold' => $event->tickets()->count(),
-            'revenue' => $event->orders()->where('status', 'paid')->sum('total'),
-            'categories' => $event->ticketCategories->map(fn ($category) => [
-                'name' => $category->name,
-                'remaining' => $category->quota - $category->tickets()->count(),
-            ]),
-        ]);
-    }
-
-    /** Ventes par jour sur une période (30 derniers jours par défaut). */
-    public function dailySales(Request $request)
-    {
-        $from = $request->date('from') ?? now()->subDays(30);
-        $to = $request->date('to') ?? now();
-
-        return Order::query()
-            ->where('status', 'paid')
-            ->whereBetween('paid_at', [$from, $to])
-            ->get()
-            ->groupBy(fn (Order $order) => $order->paid_at->toDateString())
-            ->map(fn ($orders, $day) => [
-                'day' => $day,
-                'orders' => $orders->count(),
-                'revenue' => $orders->sum('total'),
+        $events = $user->organizedEvents()
+            ->with([
+                'venue:id,name',
+                'ticketCategories' => fn (HasMany $query) => $query->withCount('tickets'),
             ])
-            ->sortKeys()
-            ->values();
+            ->withCount('tickets')
+            ->withSum(['orders' => fn (Builder $query) => $query->where('status', OrderStatus::Paid)], 'total')
+            ->orderByDesc('starts_at')
+            ->get();
+
+        return DashboardEventResource::collection($events);
     }
 
-    /** Recherche de billets par nom du porteur (guichet, service client). */
-    public function searchTickets(Request $request)
+    /**
+     * Ventes par jour sur une période (30 derniers jours par défaut, un an au plus).
+     *
+     * MySQL agrège : une ligne par jour remonte, au lieu de dizaines de milliers de modèles.
+     *
+     * @return list<array{day: string, orders: int, revenue: float}>
+     */
+    public function dailySales(DailySalesRequest $request): array
     {
-        $holder = $request->string('holder');
+        return Order::query()
+            ->selectRaw('DATE(paid_at) as day, COUNT(*) as orders, SUM(total) as revenue')
+            ->where('status', OrderStatus::Paid)
+            ->whereBetween('paid_at', [$request->from(), $request->to()])
+            ->groupByRaw('DATE(paid_at)')
+            ->orderBy('day')
+            ->toBase()
+            ->get()
+            ->map(fn (object $row) => [
+                'day' => (string) $row->day,
+                'orders' => (int) $row->orders,
+                'revenue' => (float) $row->revenue,
+            ])
+            ->values()
+            ->all();
+    }
 
-        return Ticket::query()
+    /**
+     * Recherche de billets par nom du porteur (guichet, service client).
+     *
+     * Index FULLTEXT sur holder_name ; tri par clé primaire décroissante (= ordre de création) :
+     * avec LIMIT 50, MySQL s'arrête dès les 50 plus récents, sans trier tous les résultats.
+     */
+    public function searchTickets(SearchTicketsRequest $request): AnonymousResourceCollection
+    {
+        $query = $request->fullTextQuery();
+
+        $tickets = $query === '' ? collect() : Ticket::query()
             ->with('ticketCategory.event')
-            ->where('holder_name', 'like', "%{$holder}%")
-            ->orderByDesc('created_at')
+            ->whereFullText('holder_name', $query, ['mode' => 'boolean'])
+            ->orderByDesc('id')
             ->limit(50)
             ->get();
+
+        return TicketSearchResource::collection($tickets);
     }
 }

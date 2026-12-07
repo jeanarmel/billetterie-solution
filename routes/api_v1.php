@@ -1,10 +1,10 @@
 <?php
 
 use App\Http\Controllers\Api\V1\EventController;
+use App\Http\Controllers\Api\V1\Lab\PerfLabController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\OrganizerEventController;
 use App\Http\Controllers\Api\V1\TokenController;
-use App\Http\Controllers\Api\V1\Lab\PerfLabController;
 use Illuminate\Support\Facades\Route;
 
 /*

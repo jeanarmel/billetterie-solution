@@ -7,8 +7,16 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
-/** Billet émis : son `code` (UUID) est encodé dans le QR code. */
+/**
+ * Billet émis : son `code` (UUID) est encodé dans le QR code.
+ *
+ * @property int $id
+ * @property string $code
+ * @property string $holder_name
+ * @property Carbon|null $scanned_at
+ */
 #[Fillable(['order_id', 'ticket_category_id', 'code', 'holder_name', 'scanned_at'])]
 class Ticket extends Model
 {
@@ -25,11 +33,17 @@ class Ticket extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<Order, $this>
+     */
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
     }
 
+    /**
+     * @return BelongsTo<TicketCategory, $this>
+     */
     public function ticketCategory(): BelongsTo
     {
         return $this->belongsTo(TicketCategory::class);
