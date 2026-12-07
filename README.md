@@ -23,6 +23,8 @@ Vérifications :
 - http://localhost:8000/up répond 200 ;
 - `docker compose exec app composer check` passe (Pint, Larastan, Pest).
 
+Comptes de démonstration et jetons : `POST /api/v1/auth/tokens` avec `email`, `password` et `device_name` (voir les comptes plus bas).
+
 Documentation de l'API (OpenAPI, générée par Scramble) : http://localhost:8000/docs/api — spécification brute : `/docs/api.json`.
 
 Jeu de données complet pour les mesures : `docker compose exec -e SEED_SCALE=full app php artisan migrate:fresh --seed`.

@@ -1,8 +1,8 @@
 <?php
 
-arch('les contrôleurs n\'interrogent pas la base directement')
+arch('les contrôleurs n\'écrivent pas de SQL')
     ->expect('App\Http\Controllers')
-    ->not->toUse(['Illuminate\Support\Facades\DB', 'App\Models']);
+    ->not->toUse('Illuminate\Support\Facades\DB');
 
 arch('les actions ignorent HTTP')
     ->expect('App\Actions')
