@@ -1,0 +1,54 @@
+time="2026-12-07T13:21:25Z" level=warning msg="Insufficient VUs, reached 400 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=ouverture
+
+
+  █ THRESHOLDS 
+
+    erreurs_5xx
+    ✓ 'count==0' count=0
+
+    http_req_duration{name:achat}
+    ✓ 'p(95)<800' p(95)=529.59ms
+
+    http_req_duration{name:détail}
+    ✗ 'p(95)<300' p(95)=493.09ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 44388   440.631789/s
+    checks_succeeded...: 100.00% 44388 out of 44388
+    checks_failed......: 0.00%   0 out of 44388
+
+    ✓ détail 200
+    ✓ achat 201 ou 409
+
+    CUSTOM
+    achats_201.....................: 500    4.963411/s
+    complet_409....................: 8557   84.943819/s
+    erreurs_5xx....................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=118.03ms min=1.88ms med=11.44ms max=1.15s p(90)=380.31ms p(95)=501.94ms
+      { expected_response:true }...: avg=118.03ms min=1.88ms med=11.44ms max=1.15s p(90)=380.31ms p(95)=501.94ms
+      { name:achat }...............: avg=126.17ms min=5.82ms med=18.68ms max=1.11s p(90)=392.65ms p(95)=529.59ms
+      { name:détail }..............: avg=115.85ms min=1.88ms med=8.34ms  max=1.15s p(90)=377.47ms p(95)=493.09ms
+    http_req_failed................: 0.00%  0 out of 44438
+    http_reqs......................: 44438  441.12813/s
+
+    EXECUTION
+    dropped_iterations.............: 711    7.057971/s
+    iteration_duration.............: avg=118.07ms min=2.17ms med=11.55ms max=1.15s p(90)=380.74ms p(95)=502.52ms
+    iterations.....................: 44388  440.631789/s
+    vus............................: 1      min=0          max=390
+    vus_max........................: 400    min=100        max=400
+
+    NETWORK
+    data_received..................: 40 MB  397 kB/s
+    data_sent......................: 6.0 MB 59 kB/s
+
+
+
+time="2026-12-07T13:22:07Z" level=error msg="thresholds on metrics 'http_req_duration{name:détail}' have been crossed"

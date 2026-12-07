@@ -217,7 +217,9 @@ return [
     'environments' => [
         'production' => [
             'supervisor-1' => [
-                'maxProcesses' => 10,
+                // S7 : 10 workers générant des PDF volent le CPU de PHP-FPM pendant un pic de ventes.
+                // Les billets partent un peu plus tard ; les requêtes HTTP restent rapides.
+                'maxProcesses' => (int) env('HORIZON_MAX_PROCESSES', 3),
                 'balanceMaxShift' => 1,
                 'balanceCooldown' => 3,
             ],

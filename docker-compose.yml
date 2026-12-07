@@ -13,7 +13,13 @@ services:
     volumes:
       - .:/var/www/html
     environment:
-      PHP_OPCACHE_ENABLE: "0"
+      # Réglables depuis .env pour les mesures (séance 7) : voir perf/mesure.sh
+      PHP_OPCACHE_ENABLE: "${PHP_OPCACHE_ENABLE:-0}"
+      PHP_FPM_PM_CONTROL: "${PHP_FPM_PM_CONTROL:-ondemand}"
+      PHP_FPM_PM_MAX_CHILDREN: "${PHP_FPM_PM_MAX_CHILDREN:-20}"
+      PHP_FPM_PM_START_SERVERS: "${PHP_FPM_PM_START_SERVERS:-2}"
+      PHP_FPM_PM_MIN_SPARE_SERVERS: "${PHP_FPM_PM_MIN_SPARE_SERVERS:-1}"
+      PHP_FPM_PM_MAX_SPARE_SERVERS: "${PHP_FPM_PM_MAX_SPARE_SERVERS:-3}"
       SHOW_WELCOME_MESSAGE: "false"
     depends_on:
       mysql:

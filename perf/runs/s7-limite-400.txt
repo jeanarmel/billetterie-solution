@@ -1,0 +1,52 @@
+
+
+  █ THRESHOLDS 
+
+    erreurs_5xx
+    ✓ 'count==0' count=0
+
+    http_req_duration{name:achat}
+    ✓ 'p(95)<800' p(95)=109.57ms
+
+    http_req_duration{name:détail}
+    ✓ 'p(95)<300' p(95)=101.22ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 30038   298.358415/s
+    checks_succeeded...: 100.00% 30038 out of 30038
+    checks_failed......: 0.00%   0 out of 30038
+
+    ✓ détail 200
+    ✓ achat 201 ou 409
+
+    CUSTOM
+    achats_201.....................: 500    4.96635/s
+    complet_409....................: 5805   57.659318/s
+    erreurs_5xx....................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=20.74ms min=2.12ms med=6.65ms  max=502.52ms p(90)=47.44ms p(95)=106.65ms
+      { expected_response:true }...: avg=20.74ms min=2.12ms med=6.65ms  max=502.52ms p(90)=47.44ms p(95)=106.65ms
+      { name:achat }...............: avg=26.29ms min=5.75ms med=11.91ms max=496.92ms p(90)=53.52ms p(95)=109.57ms
+      { name:détail }..............: avg=18.91ms min=2.12ms med=4.92ms  max=502.52ms p(90)=43.74ms p(95)=101.22ms
+    http_req_failed................: 0.00%  0 out of 30088
+    http_reqs......................: 30088  298.85505/s
+
+    EXECUTION
+    dropped_iterations.............: 61     0.605895/s
+    iteration_duration.............: avg=20.56ms min=2.16ms med=6.77ms  max=502.59ms p(90)=46.64ms p(95)=103.82ms
+    iterations.....................: 30038  298.358415/s
+    vus............................: 1      min=0          max=118
+    vus_max........................: 135    min=100        max=135
+
+    NETWORK
+    data_received..................: 27 MB  269 kB/s
+    data_sent......................: 4.1 MB 41 kB/s
+
+
+

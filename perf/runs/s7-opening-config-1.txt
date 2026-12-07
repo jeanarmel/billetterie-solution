@@ -1,0 +1,43 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{name:achat}
+    ✓ 'p(95)<800' p(95)=52.63ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 15099   151.111342/s
+    checks_succeeded...: 100.00% 15099 out of 15099
+    checks_failed......: 0.00%   0 out of 15099
+
+    ✓ détail 200
+    ✓ achat 201 ou 409
+
+    CUSTOM
+    achats_201.....................: 500    5.004018/s
+    complet_409....................: 2718   27.201843/s
+
+    HTTP
+    http_req_duration..............: avg=11.76ms min=2.11ms med=4.77ms max=366.06ms p(90)=21.37ms p(95)=36.51ms
+      { expected_response:true }...: avg=11.76ms min=2.11ms med=4.77ms max=366.06ms p(90)=21.37ms p(95)=36.51ms
+      { name:achat }...............: avg=18.67ms min=5.48ms med=9.82ms max=345.3ms  p(90)=31.78ms p(95)=52.63ms
+    http_req_failed................: 0.00%  0 out of 15149
+    http_reqs......................: 15149  151.611744/s
+
+    EXECUTION
+    iteration_duration.............: avg=11.25ms min=2.15ms med=4.87ms max=345.57ms p(90)=21.16ms p(95)=35.1ms 
+    iterations.....................: 15099  151.111342/s
+    vus............................: 0      min=0          max=8  
+    vus_max........................: 100    min=100        max=100
+
+    NETWORK
+    data_received..................: 14 MB  137 kB/s
+    data_sent......................: 2.0 MB 21 kB/s
+
+
+

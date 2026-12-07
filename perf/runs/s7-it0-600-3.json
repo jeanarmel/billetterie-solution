@@ -1,0 +1,232 @@
+{
+    "metrics": {
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_duration{name:détail}": {
+            "max": 694.766125,
+            "p(90)": 308.44191730000006,
+            "p(95)": 392.9011624999999,
+            "avg": 87.93308537513978,
+            "min": 1.525278,
+            "med": 7.378563,
+            "thresholds": {
+                "p(95)<300": true
+            }
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 44646,
+            "value": 1
+        },
+        "iterations": {
+            "rate": 444.55939323520255,
+            "count": 44646
+        },
+        "http_req_failed": {
+            "fails": 44696,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "erreurs_5xx": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "http_req_sending": {
+            "avg": 0.01687014656792565,
+            "min": 0.002041,
+            "med": 0.011709,
+            "max": 8.595333,
+            "p(90)": 0.025958,
+            "p(95)": 0.03476024999999992
+        },
+        "complet_409": {
+            "count": 8599,
+            "rate": 85.62393545736475
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 50.874666,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.005864487694648292,
+            "min": 0
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 308
+        },
+        "vus_max": {
+            "value": 339,
+            "min": 100,
+            "max": 339
+        },
+        "achats_201": {
+            "count": 500,
+            "rate": 4.978714702719198
+        },
+        "dropped_iterations": {
+            "count": 454,
+            "rate": 4.520672950069031
+        },
+        "http_reqs": {
+            "count": 44696,
+            "rate": 445.0572647054745
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 712.417903,
+            "p(90)": 310.600396,
+            "p(95)": 393.13383349999987,
+            "avg": 89.60091843708554,
+            "min": 0.06275,
+            "med": 9.6778125
+        },
+        "data_received": {
+            "count": 40269025,
+            "rate": 400975.97366333386
+        },
+        "data_sent": {
+            "count": 6018413,
+            "rate": 59927.9225802727
+        },
+        "http_req_duration": {
+            "avg": 89.60091843708554,
+            "min": 0.06275,
+            "med": 9.6778125,
+            "max": 712.417903,
+            "p(90)": 310.600396,
+            "p(95)": 393.13383349999987
+        },
+        "http_req_receiving": {
+            "p(95)": 0.11425,
+            "avg": 0.05470186200107406,
+            "min": 0.006625,
+            "med": 0.035667,
+            "max": 24.561709,
+            "p(90)": 0.088625
+        },
+        "http_req_duration{name:achat}": {
+            "avg": 95.6010110251849,
+            "min": 5.755042,
+            "med": 17.066000000000003,
+            "max": 712.417903,
+            "p(90)": 318.5117045,
+            "p(95)": 397.01630835,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        },
+        "iteration_duration": {
+            "max": 719.338666,
+            "p(90)": 310.813708,
+            "p(95)": 393.7957812499996,
+            "avg": 89.63322551097504,
+            "min": 2.154625,
+            "med": 9.778520499999999
+        },
+        "http_req_blocked": {
+            "p(90)": 0.007458,
+            "p(95)": 0.008875,
+            "avg": 0.011102529689457212,
+            "min": 0.000875,
+            "med": 0.003084,
+            "max": 51.198625
+        },
+        "http_req_waiting": {
+            "max": 712.319819,
+            "p(90)": 310.4337915,
+            "p(95)": 393.09068774999986,
+            "avg": 89.52934642851791,
+            "min": 0,
+            "med": 9.609291500000001
+        }
+    },
+    "setup_data": {
+        "tokens": [
+            "401|9Cqi4RLnvj7fHZHDH4aElHMd6AQRivuGCALGKPfp2302089e",
+            "402|y0uXLO79KKHEicCYUqGMdJD6MtVpCAcw1QfJsFzae1f3e7fc",
+            "403|edCmzRL08CPQXCHDfEn1cIqemtZCzrAv5icz0Ysf2d225b51",
+            "404|MSDbF7CIcaoNWgFTW1WEengf0cFt2iLbFazIGIB8ff815d6b",
+            "405|4MgPn2bAE0BdXbF1vzsJc4XEuwMvUq7dqISH0oAz4a5d97e8",
+            "406|C6NjZa4GJUfENFd9b8r74LFbsbtQ2TZhMLkNiuTo680dcb40",
+            "407|Ph3F9Sa7pT6lZRNjMAapQ8PQvUo2RCZ1ymfttdZXb0a0a8ad",
+            "408|Mu3HtaOZ8D6Yob7O2ko9x29jbfdys5t0mkcwmaYX6f11eaee",
+            "409|KJNzD9nMHjmjdl6VGJlEv04Ha2NmAo7haGz5j1QN73c674f1",
+            "410|D3LDWM8jeb7iXtDjDr3ffrZMxt7JaMHFseXBUOh47db581d5",
+            "411|ZbphqMOJoJquWvBQUUA2LQHk9ZaOiJuPFSdoQbh7c2562e55",
+            "412|MD97GvxxM3TD0S9sG5aPxRJg1l2dVyZevcZI4rws2de2b0cf",
+            "413|IB26bnRJmC61fRCMtgb6yTbEetn3GALLYSEaTftXa0786522",
+            "414|baLNsBSbbuMWQDrqSHGUxIXUeE6n1E0XHvab7OpN447d0378",
+            "415|IcrC2jZEikfc6aF03ZJ8SeWFkxknBdXOSHq7RBmt4a35cdf5",
+            "416|akdcBQ6ijjHy36kgZfSMLCWHAd7Kn9tV6j3q8tysc98e79d6",
+            "417|8S8ASycOrsJ7cezsT9yZbeQlBSt30VRC1x6b3Pudd46ae80c",
+            "418|ASXdMJJ1o1nOCJAtPZppH5BumlNZKkc2JquULuax27595d52",
+            "419|6NPmeKPwPGGB6XbgBZbLrz948w0pBs2AZvAkaxiG58b25be9",
+            "420|xUlBR4fMkZm4IaA8MJ7xwCpW9XpCn504GlyVlU3k296008de",
+            "421|s2pgYuU1mmMyO3YnpW6K77YK2MttyvSj01fVi8h0837bf8aa",
+            "422|nq1iw9fjYgTl1OFvIenUzuuZL1Fn5Tt8biQGr486e0aaec30",
+            "423|iNJvzSOWHS1ztD5pwB7fhhrvcpWljx8nDLaXhvQ0979f00f7",
+            "424|3zBv5DKGkVNaRUe60spa44yoepj9Rd02Qb6N9t6179fe5565",
+            "425|tOljdTofVyCX54HEqGO3a0LECWIrLbZC2Dfyrp8K72ea91e6",
+            "426|Ow6pUCth0BgX0VEuhJEDQFJxhy6S7YhquAb5W6Ip573b9c21",
+            "427|6A8EKHAITP1ABbmmldsd9jqifX7PldfOTIgNa6VFbbd5d6fd",
+            "428|PAUy1vvM8qe4B0f3E6zaVYKkdraUd9frVSB7Ic2T6462f906",
+            "429|1JLgq5Ux9jvnaZVbQFUNPix80gxBLxIFUPCrkAO29f31e78e",
+            "430|mAJYx86N95Q9I5p0RkyKPzkLDIUcd3inkaEi1QDr2d9638c3",
+            "431|H5Z7fqX4OycOrDtvTtA4lw1OegeQ4WM9tCtTq3SC038697c1",
+            "432|Mmo70xdzROZDFQWYP4QX0YFMH3A3gvoGy4DydV079e8ad04f",
+            "433|FpVA0grKlIWjZkszOWpodMHs7gANDXal9WXnTrc1f87a50bb",
+            "434|QiKwDhpXAUv8T2xlilsYmgD3uORw6afJHhLBBIsHd381d182",
+            "435|1Hn75yhuqMEuj3OFi1Rfj6zgHufwP88tyAEehgte372239bc",
+            "436|WBZz4DEfVvlOMY0T2lVvky7IIu4WbQr9wszwrh9k683ef167",
+            "437|ogBezNaaUarrpc1Ah3k7zsVuQ2pHZUt0lAbgpg0Q1934952f",
+            "438|6NpGLnsYKVYDPUmCL4zamXfmOyM2GMcdG9D3ip5zd3a81346",
+            "439|LbOvpVuGeb1ihaCo2GyYAGpa96VkE8ojGqAvz3MC6cc81be8",
+            "440|8h8xtU54wJ2a4rtNvsVvhZn2IsYUHsynXjzDNU9S2840c621",
+            "441|myO3hamWmblv5hC24DgkD39BeIaoYmbnqjNZBOdr3d9e9806",
+            "442|qaMKqkX75itW3rog9vryDtRevoOQuR7jbxRN7AtZ2ada3656",
+            "443|q6C6uoZYTpVHx4MCV4nXheg4rAGnC9PUK9y9l1wr0fa132e5",
+            "444|pSZyv57o2SO3F9YSdNbhKQbBroPqEY1iRohkmaHt8f2b3eae",
+            "445|fJ8RxCspDVjPH7rNxuyE75RpeyG12DOs4fZXNBq5eb806141",
+            "446|O8ipEoAGwBHfpUjCwVlgzyimcLZtOoGBHfb7feIZa456488b",
+            "447|TdLjZJlmW1ZqMI4ijcTDA3nOXgGvsk7J7qYRMFlNa5325fcf",
+            "448|wBnHqNGzMmQ39J9OahaSwVCSdlYC5RYQb0rKno1o04bd63cc",
+            "449|3c0c1phLHyd73m8BpV12jxiHaJlPp9yOfRpspqWsbf6a42b0",
+            "450|JNoZncvGy66RscOwnXdSzAfX28EvPtuiPfWq0y567be69dde"
+        ]
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "détail 200": {
+                "name": "détail 200",
+                "path": "::détail 200",
+                "id": "d940f767aa161cb074db26db9bc107b8",
+                "passes": 35712,
+                "fails": 0
+            },
+            "achat 201 ou 409": {
+                "id": "f53956780cfc2c682e5ad3cb37f1d1d9",
+                "passes": 8934,
+                "fails": 0,
+                "name": "achat 201 ou 409",
+                "path": "::achat 201 ou 409"
+            }
+        }
+    }
+}

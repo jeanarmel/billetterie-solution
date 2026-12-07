@@ -1,0 +1,54 @@
+time="2026-12-07T13:19:29Z" level=warning msg="Insufficient VUs, reached 400 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=ouverture
+
+
+  █ THRESHOLDS 
+
+    erreurs_5xx
+    ✓ 'count==0' count=0
+
+    http_req_duration{name:achat}
+    ✗ 'p(95)<800' p(95)=947.21ms
+
+    http_req_duration{name:détail}
+    ✗ 'p(95)<300' p(95)=926.95ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 42230   417.713668/s
+    checks_succeeded...: 100.00% 42230 out of 42230
+    checks_failed......: 0.00%   0 out of 42230
+
+    ✓ détail 200
+    ✓ achat 201 ou 409
+
+    CUSTOM
+    achats_201.....................: 500    4.945698/s
+    complet_409....................: 8231   81.416083/s
+    erreurs_5xx....................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=184.67ms min=2.18ms med=16.97ms max=1.89s p(90)=774.21ms p(95)=930.81ms
+      { expected_response:true }...: avg=184.67ms min=2.18ms med=16.97ms max=1.89s p(90)=774.21ms p(95)=930.81ms
+      { name:achat }...............: avg=189.35ms min=5.84ms med=23.42ms max=1.89s p(90)=776.2ms  p(95)=947.21ms
+      { name:détail }..............: avg=183.42ms min=2.18ms med=12.72ms max=1.88s p(90)=774.1ms  p(95)=926.95ms
+    http_req_failed................: 0.00%  0 out of 42280
+    http_reqs......................: 42280  418.208238/s
+
+    EXECUTION
+    dropped_iterations.............: 2869   28.378416/s
+    iteration_duration.............: avg=184.83ms min=2.23ms med=17.09ms max=1.89s p(90)=775.7ms  p(95)=931.3ms 
+    iterations.....................: 42230  417.713668/s
+    vus............................: 0      min=0          max=400
+    vus_max........................: 400    min=100        max=400
+
+    NETWORK
+    data_received..................: 38 MB  377 kB/s
+    data_sent......................: 5.7 MB 57 kB/s
+
+
+
+time="2026-12-07T13:20:21Z" level=error msg="thresholds on metrics 'http_req_duration{name:achat}, http_req_duration{name:détail}' have been crossed"

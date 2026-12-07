@@ -1,0 +1,53 @@
+
+
+  █ THRESHOLDS 
+
+    erreurs_5xx
+    ✓ 'count==0' count=0
+
+    http_req_duration{name:achat}
+    ✓ 'p(95)<800' p(95)=397.01ms
+
+    http_req_duration{name:détail}
+    ✗ 'p(95)<300' p(95)=392.9ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 44646   444.559393/s
+    checks_succeeded...: 100.00% 44646 out of 44646
+    checks_failed......: 0.00%   0 out of 44646
+
+    ✓ détail 200
+    ✓ achat 201 ou 409
+
+    CUSTOM
+    achats_201.....................: 500    4.978715/s
+    complet_409....................: 8599   85.623935/s
+    erreurs_5xx....................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=89.6ms  min=62.75µs med=9.67ms  max=712.41ms p(90)=310.6ms  p(95)=393.13ms
+      { expected_response:true }...: avg=89.6ms  min=62.75µs med=9.67ms  max=712.41ms p(90)=310.6ms  p(95)=393.13ms
+      { name:achat }...............: avg=95.6ms  min=5.75ms  med=17.06ms max=712.41ms p(90)=318.51ms p(95)=397.01ms
+      { name:détail }..............: avg=87.93ms min=1.52ms  med=7.37ms  max=694.76ms p(90)=308.44ms p(95)=392.9ms 
+    http_req_failed................: 0.00%  0 out of 44696
+    http_reqs......................: 44696  445.057265/s
+
+    EXECUTION
+    dropped_iterations.............: 454    4.520673/s
+    iteration_duration.............: avg=89.63ms min=2.15ms  med=9.77ms  max=719.33ms p(90)=310.81ms p(95)=393.79ms
+    iterations.....................: 44646  444.559393/s
+    vus............................: 0      min=0          max=308
+    vus_max........................: 339    min=100        max=339
+
+    NETWORK
+    data_received..................: 40 MB  401 kB/s
+    data_sent......................: 6.0 MB 60 kB/s
+
+
+
+time="2026-12-07T13:23:53Z" level=error msg="thresholds on metrics 'http_req_duration{name:détail}' have been crossed"

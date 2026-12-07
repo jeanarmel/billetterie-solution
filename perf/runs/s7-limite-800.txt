@@ -1,0 +1,54 @@
+time="2026-12-07T13:17:04Z" level=warning msg="Insufficient VUs, reached 400 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=ouverture
+
+
+  █ THRESHOLDS 
+
+    erreurs_5xx
+    ✓ 'count==0' count=0
+
+    http_req_duration{name:achat}
+    ✗ 'p(95)<800' p(95)=890.64ms
+
+    http_req_duration{name:détail}
+    ✗ 'p(95)<300' p(95)=886.7ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 50407   500.367375/s
+    checks_succeeded...: 100.00% 50407 out of 50407
+    checks_failed......: 0.00%   0 out of 50407
+
+    ✓ détail 200
+    ✓ achat 201 ou 409
+
+    CUSTOM
+    achats_201.....................: 500    4.963273/s
+    complet_409....................: 9821   97.488602/s
+    erreurs_5xx....................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=358.84ms min=2.11ms med=258.44ms max=1.59s p(90)=806.63ms p(95)=887.22ms
+      { expected_response:true }...: avg=358.84ms min=2.11ms med=258.44ms max=1.59s p(90)=806.63ms p(95)=887.22ms
+      { name:achat }...............: avg=363.03ms min=5.97ms med=261.56ms max=1.58s p(90)=811.41ms p(95)=890.64ms
+      { name:détail }..............: avg=357.97ms min=2.11ms med=258.68ms max=1.59s p(90)=805.53ms p(95)=886.7ms 
+    http_req_failed................: 0.00%  0 out of 50457
+    http_reqs......................: 50457  500.863702/s
+
+    EXECUTION
+    dropped_iterations.............: 9693   96.218005/s
+    iteration_duration.............: avg=359.17ms min=2.15ms med=259.75ms max=1.59s p(90)=807.04ms p(95)=887.73ms
+    iterations.....................: 50407  500.367375/s
+    vus............................: 0      min=0          max=400
+    vus_max........................: 400    min=100        max=400
+
+    NETWORK
+    data_received..................: 45 MB  451 kB/s
+    data_sent......................: 6.8 MB 68 kB/s
+
+
+
+time="2026-12-07T13:18:14Z" level=error msg="thresholds on metrics 'http_req_duration{name:achat}, http_req_duration{name:détail}' have been crossed"

@@ -1,0 +1,54 @@
+time="2026-12-07T13:15:43Z" level=warning msg="Insufficient VUs, reached 400 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=ouverture
+
+
+  █ THRESHOLDS 
+
+    erreurs_5xx
+    ✓ 'count==0' count=0
+
+    http_req_duration{name:achat}
+    ✓ 'p(95)<800' p(95)=692.97ms
+
+    http_req_duration{name:détail}
+    ✗ 'p(95)<300' p(95)=680.45ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 43862   435.420346/s
+    checks_succeeded...: 100.00% 43862 out of 43862
+    checks_failed......: 0.00%   0 out of 43862
+
+    ✓ détail 200
+    ✓ achat 201 ou 409
+
+    CUSTOM
+    achats_201.....................: 500    4.963526/s
+    complet_409....................: 8443   83.814098/s
+    erreurs_5xx....................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=148.97ms min=2.13ms med=12.24ms max=1.46s p(90)=569.08ms p(95)=682.91ms
+      { expected_response:true }...: avg=148.97ms min=2.13ms med=12.24ms max=1.46s p(90)=569.08ms p(95)=682.91ms
+      { name:achat }...............: avg=156.11ms min=5.8ms  med=19.93ms max=1.46s p(90)=581.02ms p(95)=692.97ms
+      { name:détail }..............: avg=147.09ms min=2.13ms med=9.09ms  max=1.45s p(90)=566.52ms p(95)=680.45ms
+    http_req_failed................: 0.00%  0 out of 43912
+    http_reqs......................: 43912  435.916698/s
+
+    EXECUTION
+    dropped_iterations.............: 1237   12.279763/s
+    iteration_duration.............: avg=149.04ms min=2.18ms med=12.37ms max=1.46s p(90)=569.54ms p(95)=683.11ms
+    iterations.....................: 43862  435.420346/s
+    vus............................: 0      min=0          max=400
+    vus_max........................: 400    min=100        max=400
+
+    NETWORK
+    data_received..................: 40 MB  393 kB/s
+    data_sent......................: 5.9 MB 59 kB/s
+
+
+
+time="2026-12-07T13:16:29Z" level=error msg="thresholds on metrics 'http_req_duration{name:détail}' have been crossed"
